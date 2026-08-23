@@ -1,0 +1,12 @@
+{
+  "extends": "../psyflow-web/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "typeRoots": ["../psyflow-web/node_modules/@types"],
+    "paths": {
+      "psyflow-web": ["../psyflow-web/src/index.ts"]
+    }
+  },
+  "include": ["main.ts", "src/**/*.ts"]
+}

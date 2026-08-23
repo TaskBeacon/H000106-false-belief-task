@@ -1,0 +1,22 @@
+id: H000106
+slug: false-belief-task
+title: False-Belief / Unexpected Transfer Task
+variant: html
+acquisition: behavior
+maturity: draft
+version:
+  release_tag: v0.1.0
+language: Chinese
+cognitive_domain: [social-cognition, theory-of-mind, belief-reasoning]
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+short_description: Browser companion for T000106, preserving timed first- and second-order true/false-belief stories, F/J choices, controls, and qualified scoring.
+evidence:
+  - https://pubmed.ncbi.nlm.nih.gov/6681741/
+  - https://doi.org/10.1016/0022-0965(85)90051-7
+  - https://doi.org/10.1037/0012-1649.30.3.395
+  - https://doi.org/10.1016/j.dcn.2010.08.001
+  - https://doi.org/10.3389/fnhum.2020.00119
+maintainer: [TaskBeacon]

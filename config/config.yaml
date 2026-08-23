@@ -1,0 +1,98 @@
+subinfo_fields:
+  - {name: subject_id, type: int, constraints: {min: 101, max: 999, digits: 3}}
+  - {name: age, type: int, constraints: {min: 18, max: 80}}
+  - {name: gender, type: choice, choices: [Male, Female, Other]}
+subinfo_mapping:
+  subject_id: 被试编号
+  age: 年龄
+  gender: 性别
+  Male: 男
+  Female: 女
+  Other: 其他
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "{field} 输入无效"
+
+window: {size: [1280, 800], units: deg, screen: 0, bg_color: "#F7FAFC", fullscreen: false, monitor_width_cm: 35.5, monitor_distance_cm: 57}
+
+task:
+  task_name: False-Belief Unexpected Transfer Task
+  save_path: ./outputs/web
+  language: Chinese
+  voice_name: zh-CN-YunyangNeural
+  voice_enabled: false
+  total_blocks: 2
+  total_trials: 32
+  trial_per_block: 16
+  conditions: [first_false_left, first_false_right, first_true_left, first_true_right, second_false_left, second_false_right, second_true_left, second_true_right]
+  condition_weights: null
+  practice_conditions: [first_false_left, first_true_right, second_false_right, second_true_left]
+  left_key: f
+  right_key: j
+  continue_key: space
+  response_keys: [f, j]
+  input_mode: keyboard
+  hide_cursor: true
+  key_list: [f, j, space]
+  seed_mode: same_within_sub
+  overall_seed: 106106
+  delta: 0.0
+  phase_order: [instruction, practice, fixation, story_setup, perspective_event, unexpected_transfer, agent_return, belief_question, reality_control, memory_control, practice_feedback, iti, block_break, good_bye]
+  captions:
+    first_setup: 蓝色圆形看见物品被放进一个容器。
+    first_false_perspective: 蓝色圆形离开了，看不见接下来发生的事。
+    first_true_perspective: 蓝色圆形留在原地，看着接下来发生的事。
+    first_transfer: 物品被转移到另一个容器。
+    first_return: 蓝色圆形回来了，两个容器都已关好。
+    second_setup: 蓝色圆形看见紫色三角形把物品放进一个容器。
+    second_false_perspective: 紫色三角形从窗后偷偷看；蓝色圆形不知道它在看。
+    second_true_perspective: 紫色三角形从窗后看；蓝色圆形也看见了它在看。
+    second_transfer: 物品被转移到另一个容器。
+    second_return: 紫色三角形回来了；蓝色圆形正在判断它会怎么做。
+
+timing: {fixation_duration: 0.5, setup_duration: 1.8, perspective_duration: 2.2, transfer_duration: 1.8, return_duration: 1.0, question_timeout: 4.0, feedback_duration: 0.8, iti_duration: 0.5}
+
+stimuli:
+  instruction_general:
+    type: text
+    font: SimHei
+    text: |
+      错误信念 / 意外转移任务
+
+      请观看彩色几何角色与两个容器构成的短故事。
+      每个故事后回答三个问题：角色会先去哪里找、物品现在在哪里、物品最初在哪里。
+
+      左侧容器按【F】，右侧容器按【J】。每题限时 4 秒，请兼顾速度与准确性。
+      按【空格键】进入练习。
+    color: "#172033"
+    height: 0.58
+    wrapWidth: 820
+    pos: [0, 0]
+  practice_intro: {type: text, font: SimHei, text: "练习阶段\n\n练习包含一阶和二阶故事。练习后会显示反馈。\n请特别留意每个角色看见了什么，以及谁知道谁看见了什么。\n\n按【空格键】开始。", color: "#172033", height: 0.60, wrapWidth: 760, pos: [0, 0]}
+  block_intro: {type: text, font: SimHei, text: "正式任务　第 {block_num} / {total_blocks} 组\n\n正式试次不再显示反馈。\n请依据角色掌握的信息作答，而不是只依据物品真实位置。\n\n按【空格键】开始。", color: "#172033", height: 0.60, wrapWidth: 760, pos: [0, 0]}
+  story_caption: {type: text, font: SimHei, text: "{caption}", color: "#172033", height: 0.55, wrapWidth: 880, pos: [0, 5.4]}
+  belief_prompt_first: {type: text, font: SimHei, text: "蓝色圆形回来后，会先去哪个容器找物品？", color: "#172033", height: 0.64, wrapWidth: 860, pos: [0, 4.9]}
+  belief_prompt_second: {type: text, font: SimHei, text: "蓝色圆形认为：紫色三角形会先去哪个容器找物品？", color: "#172033", height: 0.61, wrapWidth: 880, pos: [0, 4.9]}
+  reality_prompt: {type: text, font: SimHei, text: "物品现在实际上在哪个容器里？", color: "#172033", height: 0.64, wrapWidth: 760, pos: [0, 4.9]}
+  memory_prompt: {type: text, font: SimHei, text: "故事开始时，物品最初在哪个容器里？", color: "#172033", height: 0.64, wrapWidth: 800, pos: [0, 4.9]}
+  left_hint: {type: text, font: SimHei, text: "F　左侧容器", color: "#1D4ED8", height: 0.50, wrapWidth: 220, pos: [-4.2, -4.2]}
+  right_hint: {type: text, font: SimHei, text: "J　右侧容器", color: "#C2410C", height: 0.50, wrapWidth: 220, pos: [4.2, -4.2]}
+  role_first: {type: text, font: SimHei, text: "蓝色圆形", color: "#1D4ED8", height: 0.42, pos: [0, 3.8]}
+  role_observer: {type: text, font: SimHei, text: "蓝色圆形（判断者）", color: "#1D4ED8", height: 0.40, pos: [-6.3, 4.2]}
+  role_target: {type: text, font: SimHei, text: "紫色三角形（行动者）", color: "#7E22CE", height: 0.40, pos: [6.3, 4.2]}
+  outside_label: {type: text, font: SimHei, text: "场景外", color: "#6B7280", height: 0.40, pos: [-7.2, -1.8]}
+  window_label: {type: text, font: SimHei, text: "窗后", color: "#6B7280", height: 0.40, pos: [6.8, 1.5]}
+  fixation: {type: text, font: Arial, text: "+", color: "#172033", height: 0.72, pos: [0, 0]}
+  blank: {type: text, font: SimHei, text: " ", color: "#F7FAFC", height: 0.10, pos: [0, 0]}
+  feedback_correct: {type: text, font: SimHei, text: "回答正确", color: "#15803D", height: 0.78, pos: [0, 0]}
+  feedback_incorrect: {type: text, font: SimHei, text: "请依据角色看见和知道的信息判断", color: "#B91C1C", height: 0.62, wrapWidth: 680, pos: [0, 0]}
+  feedback_timeout: {type: text, font: SimHei, text: "未在时限内作答", color: "#B45309", height: 0.68, pos: [0, 0]}
+  block_break: {type: text, font: SimHei, text: "第 {block_num} / {total_blocks} 组完成\n\n信念题正确率：{belief_accuracy:.1%}\n控制题合格后的信念正确率：{qualified_accuracy:.1%}\n超时：{timeouts}\n\n按【空格键】继续。", color: "#172033", height: 0.58, wrapWidth: 780, pos: [0, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务结束\n\n信念题正确率：{belief_accuracy:.1%}\n控制题合格后的信念正确率：{qualified_accuracy:.1%}\n一阶正确率：{first_accuracy:.1%}\n二阶正确率：{second_accuracy:.1%}\n正确反应平均时：{mean_correct_rt_ms:.0f} ms\n超时：{timeouts}\n\n感谢参与。按【空格键】退出。", color: "#172033", height: 0.55, wrapWidth: 860, pos: [0, 0]}
+
+triggers:
+  map: {experiment_start: 1, block_start: 10, block_end: 19, fixation_onset: 20, setup_onset: 30, perspective_first_false: 31, perspective_first_true: 32, perspective_second_false: 33, perspective_second_true: 34, transfer_onset: 40, return_onset: 41, belief_first_onset: 50, belief_second_onset: 51, reality_question_onset: 52, memory_question_onset: 53, response_left: 60, response_right: 61, response_timeout: 62, feedback_correct: 70, feedback_incorrect: 71, iti_onset: 80, experiment_end: 99}
+  driver: {type: browser}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}
