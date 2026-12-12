@@ -156,14 +156,31 @@ export function buildScene(stimBank: StimBank, settings: SettingsView, plan: Tri
   return stimuli;
 }
 
+export function sessionSettings(settings: SettingsView, demo: boolean): SettingsView {
+  const session = Object.assign(Object.create(Object.getPrototypeOf(settings)), settings) as SettingsView;
+  if (demo) {
+    session.practice_conditions = settings.demo_practice_conditions;
+    session.conditions = (settings.demo_conditions as string[]).slice();
+    session.total_blocks = 1;
+    session.total_trials = session.trials_per_block = session.trial_per_block = session.conditions.length;
+  }
+  session.block_seed = Array.from({ length: session.total_blocks }, (_, i) => session.overall_seed + i + 1);
+  session.run_mode = demo ? "demo" : "human";
+  return session;
+}
+
 export function summarizeTrials(rows: ReducedTrialRow[], blockId?: string) {
   const scored = rows.filter((row) => row.is_practice === false && (!blockId || row.block_id === blockId));
   const accuracy = (subset: ReducedTrialRow[], field = "belief_correct") => subset.length ? subset.filter((row) => row[field] === true).length / subset.length : 0;
+  const passed = scored.filter(row => row.controls_passed === true);
   const first = scored.filter((row) => row.belief_order === "first");
   const second = scored.filter((row) => row.belief_order === "second");
   const correctRts = scored.filter((row) => row.belief_correct === true && typeof row.belief_rt === "number").map((row) => Number(row.belief_rt));
   return {
     n_trials: scored.length,
+    n_controls_passed: passed.length,
+    conditional_accuracy: passed.length ? accuracy(passed) : null,
+    conditional_display: passed.length ? (100 * accuracy(passed)).toFixed(1) + "%" : "—",
     belief_accuracy: accuracy(scored),
     qualified_accuracy: accuracy(scored, "qualified_belief_correct"),
     first_accuracy: accuracy(first),

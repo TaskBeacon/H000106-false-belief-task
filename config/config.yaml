@@ -28,6 +28,8 @@ task:
   conditions: [first_false_left, first_false_right, first_true_left, first_true_right, second_false_left, second_false_right, second_true_left, second_true_right]
   condition_weights: null
   practice_conditions: [first_false_left, first_true_right, second_false_right, second_true_left]
+  demo_practice_conditions: [first_false_left, second_true_left]
+  demo_conditions: [first_false_right, first_true_left, second_false_left, second_true_right]
   left_key: f
   right_key: j
   continue_key: space
@@ -44,7 +46,7 @@ task:
     first_false_perspective: 蓝色圆形离开了，看不见接下来发生的事。
     first_true_perspective: 蓝色圆形留在原地，看着接下来发生的事。
     first_transfer: 物品被转移到另一个容器。
-    first_return: 蓝色圆形回来了，两个容器都已关好。
+    first_return: 蓝色圆形在两个关好的容器前。
     second_setup: 蓝色圆形看见紫色三角形把物品放进一个容器。
     second_false_perspective: 紫色三角形从窗后偷偷看；蓝色圆形不知道它在看。
     second_true_perspective: 紫色三角形从窗后看；蓝色圆形也看见了它在看。
@@ -69,10 +71,10 @@ stimuli:
     height: 0.58
     wrapWidth: 820
     pos: [0, 0]
-  practice_intro: {type: text, font: SimHei, text: "练习阶段\n\n练习包含一阶和二阶故事。练习后会显示反馈。\n请特别留意每个角色看见了什么，以及谁知道谁看见了什么。\n\n按【空格键】开始。", color: "#172033", height: 0.60, wrapWidth: 760, pos: [0, 0]}
+  practice_intro: {type: text, font: SimHei, text: "练习阶段\n\n练习包含一阶和二阶故事。每次练习结束后显示三题是否全对。\n请特别留意每个角色看见了什么，以及谁知道谁看见了什么。\n\n按【空格键】开始。", color: "#172033", height: 0.60, wrapWidth: 760, pos: [0, 0]}
   block_intro: {type: text, font: SimHei, text: "正式任务　第 {block_num} / {total_blocks} 组\n\n正式试次不再显示反馈。\n请依据角色掌握的信息作答，而不是只依据物品真实位置。\n\n按【空格键】开始。", color: "#172033", height: 0.60, wrapWidth: 760, pos: [0, 0]}
   story_caption: {type: text, font: SimHei, text: "{caption}", color: "#172033", height: 0.55, wrapWidth: 880, pos: [0, 5.4]}
-  belief_prompt_first: {type: text, font: SimHei, text: "蓝色圆形回来后，会先去哪个容器找物品？", color: "#172033", height: 0.64, wrapWidth: 860, pos: [0, 4.9]}
+  belief_prompt_first: {type: text, font: SimHei, text: "蓝色圆形会先去哪个容器找物品？", color: "#172033", height: 0.64, wrapWidth: 860, pos: [0, 4.9]}
   belief_prompt_second: {type: text, font: SimHei, text: "蓝色圆形认为：紫色三角形会先去哪个容器找物品？", color: "#172033", height: 0.61, wrapWidth: 880, pos: [0, 4.9]}
   reality_prompt: {type: text, font: SimHei, text: "物品现在实际上在哪个容器里？", color: "#172033", height: 0.64, wrapWidth: 760, pos: [0, 4.9]}
   memory_prompt: {type: text, font: SimHei, text: "故事开始时，物品最初在哪个容器里？", color: "#172033", height: 0.64, wrapWidth: 800, pos: [0, 4.9]}
@@ -86,10 +88,10 @@ stimuli:
   fixation: {type: text, font: Arial, text: "+", color: "#172033", height: 0.72, pos: [0, 0]}
   blank: {type: text, font: SimHei, text: " ", color: "#F7FAFC", height: 0.10, pos: [0, 0]}
   feedback_correct: {type: text, font: SimHei, text: "回答正确", color: "#15803D", height: 0.78, pos: [0, 0]}
-  feedback_incorrect: {type: text, font: SimHei, text: "请依据角色看见和知道的信息判断", color: "#B91C1C", height: 0.62, wrapWidth: 680, pos: [0, 0]}
-  feedback_timeout: {type: text, font: SimHei, text: "未在时限内作答", color: "#B45309", height: 0.68, pos: [0, 0]}
-  block_break: {type: text, font: SimHei, text: "第 {block_num} / {total_blocks} 组完成\n\n信念题正确率：{belief_accuracy:.1%}\n控制题合格后的信念正确率：{qualified_accuracy:.1%}\n超时：{timeouts}\n\n按【空格键】继续。", color: "#172033", height: 0.58, wrapWidth: 780, pos: [0, 0]}
-  good_bye: {type: text, font: SimHei, text: "任务结束\n\n信念题正确率：{belief_accuracy:.1%}\n控制题合格后的信念正确率：{qualified_accuracy:.1%}\n一阶正确率：{first_accuracy:.1%}\n二阶正确率：{second_accuracy:.1%}\n正确反应平均时：{mean_correct_rt_ms:.0f} ms\n超时：{timeouts}\n\n感谢参与。按【空格键】退出。", color: "#172033", height: 0.55, wrapWidth: 860, pos: [0, 0]}
+  feedback_incorrect: {type: text, font: SimHei, text: "请核对角色所知、物品现处和初始位置", color: "#B91C1C", height: 0.62, wrapWidth: 680, pos: [0, 0]}
+  feedback_timeout: {type: text, font: SimHei, text: "至少一题超时", color: "#B45309", height: 0.68, pos: [0, 0]}
+  block_break: {type: text, font: SimHei, text: "第 {block_num} / {total_blocks} 组完成\n\n信念题正确率：{belief_accuracy:.1%}\n三题全对率：{qualified_accuracy:.1%}\n两项控制均正确时的信念正确率：{conditional_display}\n信念题超时：{timeouts}\n\n按【空格键】继续。", color: "#172033", height: 0.58, wrapWidth: 780, pos: [0, 0]}
+  good_bye: {type: text, font: SimHei, text: "任务结束\n\n信念题正确率：{belief_accuracy:.1%}\n三题全对率：{qualified_accuracy:.1%}\n两项控制均正确时的信念正确率：{conditional_display}\n一阶正确率：{first_accuracy:.1%}\n二阶正确率：{second_accuracy:.1%}\n正确反应平均时：{mean_correct_rt_ms:.0f} ms\n信念题超时：{timeouts}\n\n感谢参与。按【空格键】退出。", color: "#172033", height: 0.55, wrapWidth: 860, pos: [0, 0]}
 
 triggers:
   map: {experiment_start: 1, block_start: 10, block_end: 19, fixation_onset: 20, setup_onset: 30, perspective_first_false: 31, perspective_first_true: 32, perspective_second_false: 33, perspective_second_true: 34, transfer_onset: 40, return_onset: 41, belief_first_onset: 50, belief_second_onset: 51, reality_question_onset: 52, memory_question_onset: 53, response_left: 60, response_right: 61, response_timeout: 62, feedback_correct: 70, feedback_incorrect: 71, iti_onset: 80, experiment_end: 99}

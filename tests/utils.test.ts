@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { correctKey, resolveTrialPlan, summarizeTrials } from "../src/utils";
+import { sessionSettings, correctKey, resolveTrialPlan, summarizeTrials } from "../src/utils";
 
 describe("false-belief web alignment helpers", () => {
   it("resolves first-order false belief after an unexpected transfer", () => {
@@ -59,4 +59,45 @@ describe("false-belief web alignment helpers", () => {
   it("rejects unsupported condition labels", () => {
     expect(() => resolveTrialPlan("first_false_middle")).toThrow(/Unsupported false-belief condition/);
   });
+});
+
+it("separates conditional accuracy from joint accuracy and handles an empty denominator", () => {
+  const failed = { is_practice: false, controls_passed: false, belief_correct: true, qualified_belief_correct: false };
+  const passed = { ...failed, controls_passed: true, qualified_belief_correct: true };
+  const result = summarizeTrials([failed, passed, { ...passed, is_practice: true }] as any);
+  expect(result.qualified_accuracy).toBe(0.5);
+  expect(result.conditional_accuracy).toBe(1);
+  expect(result.n_controls_passed).toBe(1);
+  expect(summarizeTrials([failed] as any).conditional_accuracy).toBeNull();
+  expect(summarizeTrials([failed] as any).conditional_display).toBe("—");
+});
+
+it("isolates preview schedule and block seeds", () => {
+  const base = {
+    total_blocks: 2, total_trials: 32, overall_seed: 100, trial_per_block: 16,
+    demo_conditions: ["first_false_right", "second_false_left", "first_true_left", "second_true_right"],
+    demo_practice_conditions: ["first_false_left", "second_true_left"]
+  } as any;
+  const demo = sessionSettings(base, true);
+  const human = sessionSettings(base, false);
+  expect(demo.total_trials).toBe(4);
+  expect(demo.practice_conditions).toHaveLength(2);
+  expect(demo.run_mode).toBe("demo");
+  expect(human.total_trials).toBe(32);
+  expect(human.block_seed).toEqual([101, 102]);
+  expect(human.run_mode).toBe("human");
+  expect(base.block_seed).toBeUndefined();
+});
+
+it("checks every order/status/side combination", () => {
+  for (const order of ["first", "second"]) for (const status of ["true", "false"]) {
+    for (const side of ["left", "right"]) {
+      const plan = resolveTrialPlan([order, status, side].join("_"));
+      const initial = side === "left" ? "f" : "j";
+      const current = initial === "f" ? "j" : "f";
+      expect(correctKey(plan, "belief", "f", "j")).toBe(status === "false" ? initial : current);
+      expect(correctKey(plan, "memory", "f", "j")).toBe(initial);
+      expect(correctKey(plan, "reality", "f", "j")).toBe(current);
+    }
+  }
 });

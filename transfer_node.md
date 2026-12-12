@@ -22,7 +22,8 @@
 
 ## Intentional Web-Only Differences
 
-- Browser events replace serial hardware triggers.
+- Browser events use the same trigger map as the native mock driver.
+- Human counts match. Demo has two practice and four test stories. Participant seed hashes vary by runtime.
 - The shared runner owns fullscreen, cursor hiding, force quit, registration, and download UI.
 - PsychoPy shapes are re-authored as `StimSpec` circle/rect/polygon/shape primitives.
 - Text `wrapWidth` values use browser pixels (220–880 px) because the shared renderer maps this field to CSS pixels; content, anchors, and visual proportions remain aligned with the degree-based canonical task.

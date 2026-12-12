@@ -21,7 +21,7 @@ function response(snapshot: TrialSnapshot, unitLabel: string): string {
 
 function responseRt(snapshot: TrialSnapshot, unitLabel: string): number | null {
   const value = snapshot.units[unitLabel]?.rt;
-  return typeof value === "number" ? value : null;
+  return response(snapshot, unitLabel) && typeof value === "number" ? value : null;
 }
 
 function phaseContext(
@@ -65,6 +65,11 @@ export function runTrial(
   const responseTrigger = { [leftKey]: triggers.response_left, [rightKey]: triggers.response_right };
 
   Object.entries({
+    subject_id: settings.subject_id,
+    run_mode: settings.run_mode,
+    synthetic_fixture: settings.run_mode === "demo",
+    schedule_seed: settings.overall_seed,
+    block_seed: options.is_practice ? settings.overall_seed : settings.block_seed[options.block_idx],
     condition_id: plan.condition_id,
     block_idx: options.block_idx,
     ...planFactors,
@@ -110,6 +115,7 @@ export function runTrial(
     }).to_dict();
   });
 
+  const anyTimeout = (snapshot: TrialSnapshot) => questions.some(([, phase]) => !response(snapshot, phase));
   const qualified = (snapshot: TrialSnapshot) => {
     const belief = response(snapshot, "belief_question") === correctKey(plan, "belief", leftKey, rightKey);
     const reality = response(snapshot, "reality_control") === correctKey(plan, "reality", leftKey, rightKey);
@@ -120,7 +126,7 @@ export function runTrial(
   if (options.is_practice) {
     const feedbackDuration = Number(settings.feedback_duration);
     const feedback = trial.unit("practice_feedback").addStim((snapshot) => {
-      if (!response(snapshot, "belief_question")) return options.stimBank.get("feedback_timeout");
+      if (anyTimeout(snapshot)) return options.stimBank.get("feedback_timeout");
       return options.stimBank.get(qualified(snapshot) ? "feedback_correct" : "feedback_incorrect");
     });
     set_trial_context(feedback, phaseContext(trial, plan.condition_id, "practice_feedback", feedbackDuration, [], planFactors, "practice_feedback"));
@@ -166,7 +172,8 @@ export function runTrial(
       controls_passed: controlsPassed,
       qualified_belief_correct: qualifiedBeliefCorrect,
       response_correct: qualifiedBeliefCorrect,
-      outcome: beliefResponse === "" ? "timeout" : qualifiedBeliefCorrect ? "correct" : "incorrect"
+      any_timed_out: anyTimeout(snapshot),
+      outcome: anyTimeout(snapshot) ? "timeout" : qualifiedBeliefCorrect ? "correct" : "incorrect"
     };
     Object.entries(values).forEach(([key, value]) => helpers.setTrialState(key, value));
   });

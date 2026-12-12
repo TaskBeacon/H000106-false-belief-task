@@ -14,7 +14,7 @@ import {
 } from "psyflow-web";
 
 import { runTrial } from "./src/run_trial";
-import { summarizeTrials, type SettingsView } from "./src/utils";
+import { sessionSettings, summarizeTrials, type SettingsView } from "./src/utils";
 
 const TASK_ID = "H000106-false-belief-task";
 
@@ -152,7 +152,7 @@ export async function main(root: HTMLElement) {
     settings,
     subInfo: new SubInfo(parsed.subform_config),
     stimBank,
-    buildTrials: () => buildTrials(settings, stimBank)
+    buildTrials: (subject) => buildTrials(sessionSettings(settings, subject.preview_mode === "demo"), stimBank)
   });
 }
 
